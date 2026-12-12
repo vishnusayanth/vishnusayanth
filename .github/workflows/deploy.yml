@@ -63,7 +63,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          IMAGE_URI=asia-south1-docker.pkg.dev/endurance-481703/containers/vishnu-website-stage:latest
+          IMAGE_URI=asia-south1-docker.pkg.dev/endurance-481703/containers/vishnusayanth-stage:latest
           docker build -t $IMAGE_URI .
           echo "IMAGE_URI=$IMAGE_URI" >> $GITHUB_ENV
 
@@ -73,7 +73,7 @@ jobs:
       - name: Deploy to Cloud Run
         run: |
           for attempt in 1 2 3; do
-            if gcloud run deploy vishnu-website-stage \
+            if gcloud run deploy vishnusayanth-stage \
               --image $IMAGE_URI \
               --region asia-south1 \
               --platform managed \
@@ -110,7 +110,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          IMAGE_URI=asia-south1-docker.pkg.dev/endurance-481703/containers/vishnu-website:latest
+          IMAGE_URI=asia-south1-docker.pkg.dev/endurance-481703/containers/vishnusayanth:latest
           docker build -t $IMAGE_URI .
           echo "IMAGE_URI=$IMAGE_URI" >> $GITHUB_ENV
 
@@ -129,8 +129,8 @@ jobs:
             --project="endurance-481703" \
             --out-file="$HOME/.kube/config"
           chmod 600 "$HOME/.kube/config"
-          kubectl rollout restart deployment/vishnu-website -n elvesonthecloud
-          kubectl rollout status deployment/vishnu-website -n elvesonthecloud --timeout=180s
+          kubectl rollout restart deployment/vishnusayanth -n elvesonthecloud
+          kubectl rollout status deployment/vishnusayanth -n elvesonthecloud --timeout=180s
 
       - name: Clean up kubeconfig
         if: always()
