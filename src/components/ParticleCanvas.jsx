@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useTheme } from "@/components/ThemeProvider";
+import { useSnow } from "@/components/SnowCanvas";
 
 /**
  * Lightweight, 60fps interactive particle & constellation field.
@@ -11,8 +12,10 @@ import { useTheme } from "@/components/ThemeProvider";
 export default function ParticleCanvas() {
   const canvasRef = useRef(null);
   const { theme } = useTheme();
+  const { enabled: snowEnabled } = useSnow();
 
   useEffect(() => {
+    if (snowEnabled) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -224,7 +227,9 @@ export default function ParticleCanvas() {
       window.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [theme]);
+  }, [theme, snowEnabled]);
+
+  if (snowEnabled) return null;
 
   return (
     <canvas

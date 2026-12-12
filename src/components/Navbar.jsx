@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/components/ThemeProvider";
+import { useSnow } from "@/components/SnowCanvas";
 
 const NAV_LINKS = [
   { href: "/#about", label: "About", match: "/" },
@@ -20,6 +21,7 @@ export default function Navbar() {
   const [progress, setProgress] = useState(0);
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const { enabled: snowEnabled, toggleSnow } = useSnow();
 
   useEffect(() => {
     const onScroll = () => {
@@ -123,6 +125,7 @@ export default function Navbar() {
             })}
           </div>
 
+          <SnowToggle enabled={snowEnabled} toggleSnow={toggleSnow} />
           <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
 
           <Link
@@ -138,6 +141,7 @@ export default function Navbar() {
 
         {/* Mobile controls */}
         <div className="flex items-center gap-2 md:hidden">
+          <SnowToggle enabled={snowEnabled} toggleSnow={toggleSnow} />
           <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
           <button
             type="button"
@@ -208,6 +212,40 @@ export default function Navbar() {
         </div>
       )}
     </header>
+  );
+}
+
+function SnowToggle({ enabled, toggleSnow }) {
+  const label = enabled ? "Disable winter snow mode" : "Enable winter snow mode";
+
+  return (
+    <button
+      type="button"
+      onClick={toggleSnow}
+      aria-pressed={enabled}
+      aria-label={label}
+      title={label}
+      className={`w-10 h-10 rounded-full bg-surface border flex items-center justify-center transition-all cursor-pointer group ${
+        enabled
+          ? "border-hairlineStrong text-cyanAccent"
+          : "border-hairline text-inkSecondary hover:text-ink hover:border-hairlineStrong"
+      }`}
+    >
+      <svg
+        className="w-[18px] h-[18px] transition-transform duration-300 group-hover:rotate-45"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={1.9}
+          d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5M4.5 9.8L7.8 9.2l-.7-3.2M19.5 14.2l-3.3.6.7 3.2M19.5 9.8l-3.3-.6.7-3.2M4.5 14.2l3.3.6-.7 3.2"
+        />
+      </svg>
+    </button>
   );
 }
 

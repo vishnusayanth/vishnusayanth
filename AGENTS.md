@@ -29,7 +29,7 @@ Personal portfolio and hobby web app built with Next.js 16.4 (App Router), React
 - **`src/app/`**: `layout.js` (static shell + `<Suspense>` `<MaintenanceGate>` running uncached `GET /is_disabled`, `NODE_ENV === "production"` Umami gate, Space Grotesk/Plus Jakarta Sans/JetBrains Mono fonts, global theme/particles/widgets), `page.js` (SSR + `<Suspense>` home via `/resume` + hardcoded copy), `globals.css` (Tailwind v4 `@theme` + semantic CSS custom properties under `:root` / `html.light`), 6 CSR routes (`countries/`, `countries/[id]/`, `gallery/`, `movies/`, `nasa/`, `news/`), and `GET`/`POST`-scoped BFF proxy `api/backend/[...path]/route.js`.
 - **`src/lib/api.js`**: Browser calls `/api/backend/*`; server fetches read `process.env["API_BASE_URL"]` then `NEXT_PUBLIC_API_BASE_URL` (default `http://localhost:8001`); `.svc.cluster.local` `https://` -> `http://` rewrite; `staticAsset()` -> GCS static bucket.
 - **`src/proxy.js`**: Next.js 16 request guard (replaces `middleware.js`): `400` on `next-action` headers, `405` on non-`/api/` `POST`.
-- **`src/components/`**: `Navbar`, `ParticleCanvas`, `HeroAtmosphere`, `SpotlightCard`, `ScrollStamp`, `Reveal`, `ProjectsSection` (includes client `/resume` fallback), `ContactForm`, `ChatWidget`, `Feedback`, `FloatingWidgets` (`DogWidget`, `JokeWidget`), `ThemeProvider`, `Copyright`, `PageHeader`, `SectionHeading`.
+- **`src/components/`**: `Navbar`, `ParticleCanvas`, `SnowCanvas`, `HeroAtmosphere`, `SpotlightCard`, `ScrollStamp`, `Reveal`, `ProjectsSection` (includes client `/resume` fallback), `ContactForm`, `ChatWidget`, `Feedback`, `FloatingWidgets` (`DogWidget`, `JokeWidget`), `ThemeProvider`, `Copyright`, `PageHeader`, `SectionHeading`.
 
 ## Hard Invariants
 

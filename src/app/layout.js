@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import ChatWidget from "@/components/ChatWidget";
 import FloatingWidgets from "@/components/FloatingWidgets";
 import ParticleCanvas from "@/components/ParticleCanvas";
+import SnowCanvas from "@/components/SnowCanvas";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { serverGet } from "@/lib/api";
 
@@ -64,6 +65,7 @@ async function MaintenanceGate({ children }) {
       </div>
       <ChatWidget />
       <FloatingWidgets />
+      <SnowCanvas />
     </ThemeProvider>
   );
 }
@@ -73,7 +75,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`dark ${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`dark snow-mode ${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
