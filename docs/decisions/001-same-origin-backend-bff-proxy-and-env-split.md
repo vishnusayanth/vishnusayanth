@@ -7,5 +7,5 @@
   - Server-side `getServerApiBaseUrl()` uses bracket lookup `process.env["API_BASE_URL"]` (preventing webpack build-time inlining) before falling back to `NEXT_PUBLIC_API_BASE_URL` or `http://localhost:8001`, and normalizes `https://*.svc.cluster.local(:443)` to `http://`.
   - `Dockerfile` intentionally bakes `NEXT_PUBLIC_API_BASE_URL=https://server.vishnusayanth.com` so standalone containers outside K3s still resolve without runtime `API_BASE_URL`.
 - **Trade-offs & Invariants:**
-  - Because `vishnu-website` pods call `vishnu-server` internally, `vishnu-server`'s SlowAPI sees UI pod IPs unless `--proxy-headers` is enabled (`PT-34`).
+  - Because `vishnusayanth` pods call `vishnu-server` internally, `vishnu-server`'s SlowAPI sees UI pod IPs unless `--proxy-headers` is enabled (`PT-34`).
   - Never replace `process.env["API_BASE_URL"]` with dot-notation if Next.js build-time inlining could bake cluster-internal DNS into browser artifacts.

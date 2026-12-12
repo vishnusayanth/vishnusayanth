@@ -2,13 +2,18 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "UI",
+      "name": "vishnusayanth",
       "type": "node-terminal",
+      "request": "launch",
       "presentation": {
         "hidden": true
       },
-      "request": "launch",
-      "command": "npm run dev"
+      "command": "npm run dev",
+      "env": {
+        "API_BASE_URL": "http://127.0.0.1:8000/hobby",
+        "NEXT_PUBLIC_API_BASE_URL": "/api/backend",
+        "PORT": "3000"
+      }
     }
   ]
 }

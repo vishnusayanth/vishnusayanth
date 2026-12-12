@@ -239,6 +239,7 @@ html.light .gradient-text-animated {
     content: "";
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.35s ease;
@@ -635,4 +636,181 @@ html.light .gradient-text-animated {
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* ── Seasonal Winter Theme (Removable) ─────────────────────── */
+html.snow-mode header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 112px;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(65% 80% at 50% 0%, rgba(186, 230, 253, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(186, 230, 253, 0.12) 0%, transparent 100%);
+}
+
+html.light.snow-mode header::before {
+  background:
+    radial-gradient(65% 80% at 50% 0%, rgba(56, 189, 248, 0.12), transparent 72%),
+    linear-gradient(180deg, rgba(56, 189, 248, 0.1) 0%, transparent 100%);
+}
+
+html.snow-mode .glass-nav {
+  border-bottom-color: rgba(186, 230, 253, 0.28);
+  box-shadow:
+    0 1px 0 rgba(224, 242, 254, 0.12) inset,
+    0 12px 32px -12px rgba(56, 189, 248, 0.16);
+}
+
+html.light.snow-mode .glass-nav {
+  border-bottom-color: rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 12px 28px -12px rgba(14, 165, 233, 0.18);
+}
+
+html.snow-mode .surface-card {
+  border-top-color: rgba(186, 230, 253, 0.34);
+  box-shadow:
+    0 1px 0 rgba(224, 242, 254, 0.22) inset,
+    var(--shadow-card);
+}
+
+html.snow-mode .surface-card-interactive:hover {
+  border-color: rgba(125, 211, 252, 0.5);
+}
+
+html.light.snow-mode .surface-card {
+  border-top-color: rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 12px 28px -16px rgba(14, 165, 233, 0.16);
+}
+
+html.light.snow-mode .surface-card-interactive:hover {
+  border-color: rgba(14, 165, 233, 0.45);
+}
+
+html.snow-mode .spotlight-card {
+  overflow: visible;
+}
+
+html.snow-mode .surface-card:not(.rounded-full):not(.w-12) {
+  position: relative;
+}
+
+html.snow-mode .surface-card:not(.rounded-full):not(.w-12)::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 4%;
+  width: 92%;
+  max-width: 380px;
+  height: 64px;
+  pointer-events: none;
+  z-index: 4;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
+  background-image: url("/snow/drift-1.svg");
+  filter: drop-shadow(0 4px 6px rgba(5, 10, 26, 0.45));
+}
+
+html.snow-mode :nth-child(4n + 1 of .surface-card:not(.rounded-full):not(.w-12))::after,
+html.snow-mode .grid > :nth-child(4n + 1) .surface-card:not(.rounded-full):not(.w-12)::after {
+  left: 4%;
+  right: auto;
+  width: 90%;
+  background-image: url("/snow/drift-1.svg");
+}
+
+html.snow-mode :nth-child(4n + 2 of .surface-card:not(.rounded-full):not(.w-12))::after,
+html.snow-mode .grid > :nth-child(4n + 2) .surface-card:not(.rounded-full):not(.w-12)::after {
+  left: auto;
+  right: 5%;
+  width: 88%;
+  background-image: url("/snow/drift-2.svg");
+}
+
+html.snow-mode :nth-child(4n + 3 of .surface-card:not(.rounded-full):not(.w-12))::after,
+html.snow-mode .grid > :nth-child(4n + 3) .surface-card:not(.rounded-full):not(.w-12)::after {
+  left: 6%;
+  right: auto;
+  width: 90%;
+  background-image: url("/snow/drift-3.svg");
+}
+
+html.snow-mode :nth-child(4n + 4 of .surface-card:not(.rounded-full):not(.w-12))::after,
+html.snow-mode .grid > :nth-child(4n + 4) .surface-card:not(.rounded-full):not(.w-12)::after {
+  left: auto;
+  right: 3%;
+  width: 86%;
+  background-image: url("/snow/drift-4.svg");
+}
+
+html.snow-mode .space-y-6 .surface-card:not(.rounded-full):not(.w-12)::after,
+html.snow-mode #contact .surface-card:not(.rounded-full):not(.w-12)::after {
+  left: 2%;
+  right: 2%;
+  width: auto;
+  max-width: none;
+  height: 70px;
+  background-image: url("/snow/drift-wide.svg");
+  background-size: 100% auto;
+}
+
+html.snow-mode .space-y-6 > :nth-child(even) .surface-card:not(.rounded-full):not(.w-12)::after {
+  transform: scaleX(-1);
+}
+
+html.snow-mode .surface-card.overflow-hidden:not(.rounded-full)::after {
+  top: -2px;
+  z-index: 15;
+}
+
+html.snow-mode .btn-secondary {
+  position: relative;
+}
+
+html.snow-mode .btn-secondary::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 10px;
+  width: 54px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 4;
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 100% auto;
+  background-image: url("/snow/clump-1.svg");
+  filter: drop-shadow(0 3px 4px rgba(5, 10, 26, 0.4));
+}
+
+html.snow-mode .surface-panel:not(.rounded-full):not(.overflow-hidden):not(.overflow-y-auto)::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 12px;
+  width: 64px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 4;
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 100% auto;
+  background-image: url("/snow/clump-1.svg");
+  filter: drop-shadow(0 3px 5px rgba(5, 10, 26, 0.45));
+}
+
+html.light.snow-mode .surface-card:not(.rounded-full):not(.w-12)::after,
+html.light.snow-mode .btn-secondary::after,
+html.light.snow-mode .surface-panel:not(.rounded-full):not(.overflow-hidden):not(.overflow-y-auto)::after {
+  filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.25))
+    drop-shadow(0 0 1px rgba(56, 189, 248, 0.55));
 }
