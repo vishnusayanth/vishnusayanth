@@ -66,13 +66,13 @@ I’m a senior full-stack engineer who likes seeing the whole machine: the archi
 <br/><br/>
 
 <a href="https://vishnusayanth.com/nasa"><img src="https://img.shields.io/badge/SPACE_%26_NASA-EXPLORE-DFFF00?style=for-the-badge&labelColor=0B0F14" alt="Explore space and NASA"/></a>
-<a href="https://vishnusayanth.com/geo"><img src="https://img.shields.io/badge/GEOGRAPHY-EXPLORE-65D8FF?style=for-the-badge&labelColor=0B0F14" alt="Explore geography"/></a>
-<a href="https://vishnusayanth.com/art"><img src="https://img.shields.io/badge/CREATIVE_CORNER-EXPLORE-FF85D5?style=for-the-badge&labelColor=0B0F14" alt="Explore the creative corner"/></a>
+<a href="https://vishnusayanth.com/countries"><img src="https://img.shields.io/badge/GEOGRAPHY-EXPLORE-65D8FF?style=for-the-badge&labelColor=0B0F14" alt="Explore geography"/></a>
+<a href="https://vishnusayanth.com/gallery"><img src="https://img.shields.io/badge/CREATIVE_CORNER-EXPLORE-FF85D5?style=for-the-badge&labelColor=0B0F14" alt="Explore the creative corner"/></a>
 
 <br/><br/>
 
-<a href="https://vishnusayanth.com/imdb"><img src="https://img.shields.io/badge/MOVIES_%26_STORIES-EXPLORE-FF85D5?style=for-the-badge&labelColor=0B0F14" alt="Explore movies and stories"/></a>
-<a href="https://vishnusayanth.com/career"><img src="https://img.shields.io/badge/CAREER-EXPLORE-65D8FF?style=for-the-badge&labelColor=0B0F14" alt="Explore career"/></a>
+<a href="https://vishnusayanth.com/movies"><img src="https://img.shields.io/badge/MOVIES_%26_STORIES-EXPLORE-FF85D5?style=for-the-badge&labelColor=0B0F14" alt="Explore movies and stories"/></a>
+<a href="https://vishnusayanth.com/#about"><img src="https://img.shields.io/badge/CAREER-EXPLORE-65D8FF?style=for-the-badge&labelColor=0B0F14" alt="Explore career"/></a>
 <a href="https://vishnusayanth.com/doc"><img src="https://img.shields.io/badge/NOTES_%26_DOCS-EXPLORE-DFFF00?style=for-the-badge&labelColor=0B0F14" alt="Explore notes and documentation"/></a>
 
 </div>
