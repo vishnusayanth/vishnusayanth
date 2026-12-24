@@ -1,116 +1,77 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:141E30,45:243B55,100:00C9A7&height=210&section=header&text=Vishnu%20Sayanth&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Engineer%20%E2%80%A2%20Builder%20%E2%80%A2%20Curious%20Human&descAlignY=60&descSize=16" width="100%" alt="Vishnu Sayanth banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:161B22,100:0D1117&height=200&section=header&text=Vishnu%20Sayanth&fontSize=52&fontColor=E6EDF3&fontAlignY=40&desc=Engineer%20%C2%B7%20Builder%20%C2%B7%20Curious%20Human&descAlignY=62&descSize=15&animation=fadeIn" width="100%" />
 
 <br/>
 
-<a href="https://vishnusayanth.com"><img src="https://img.shields.io/badge/EXPLORE_MY_WEBSITE-00C9A7?style=for-the-badge&logo=googlechrome&logoColor=101820" alt="Website"/></a>
-<a href="https://github.com/"><img src="https://img.shields.io/badge/GITHUB-171515?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-<a href="https://www.linkedin.com/"><img src="https://img.shields.io/badge/LET'S_CONNECT-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=17&duration=3000&pause=800&color=58A6FF&center=true&vCenter=true&multiline=true&width=680&height=60&lines=From+first+sketch+to+the+last+edge+case.;Systems+thinking+with+a+product+brain." alt="typing" />
 
-### I like figuring out how things work — then building something with that knowledge.
+<br/><br/>
 
-*Full-stack engineer. Perpetual learner. Collector of interesting rabbit holes.*
+<a href="https://vishnusayanth.com">
+  <img src="https://img.shields.io/badge/Website-0D1117?style=for-the-badge&logo=googlechrome&logoColor=58A6FF&labelColor=161B22" alt="Website"/>
+</a>
+&nbsp;
+<a href="https://github.com/vishnusayanth">
+  <img src="https://img.shields.io/badge/GitHub-0D1117?style=for-the-badge&logo=github&logoColor=E6EDF3&labelColor=161B22" alt="GitHub"/>
+</a>
+
+<br/><br/>
+
+`build` · `ship` · `learn`
 
 </div>
 
 ---
 
-## `01` / A little about me
+### About
 
-I'm a senior full-stack developer who enjoys the space where **engineering, problem-solving and product thinking** overlap.
+Senior full-stack engineer who likes seeing the whole machine — architecture underneath, experience on top, and the small details that make a product feel right.
 
-I build backend systems, design APIs, work on frontend experiences and occasionally get carried away turning a small idea into a much bigger project. I like understanding the whole machine, not just the bit assigned to me.
-
-My default mode: stay curious, ask better questions, make useful things.
-
-## `02` / My playground
-
-<div align="center">
-
-| 🧠 ENGINEERING | 🧪 EXPERIMENTS | 🌍 EXPLORATION |
-|:---:|:---:|:---:|
-| Backend systems & APIs | Side projects & prototypes | Space, maps & geography |
-| Full-stack applications | Automation & AI tools | Art, films & stories |
-| Architecture & databases | Learning by building | New ideas, constantly |
-
-</div>
-
-## `03` / The tech shelf
-
-<div align="center">
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-
-</div>
-
-I enjoy working across the stack, but I have a soft spot for Python, backend engineering, clean APIs and systems that keep behaving when real users show up.
-
-## `04` / Open tabs in my brain
-
-<div align="center">
-
-<a href="https://vishnusayanth.com/nasa">
-  <img src="https://img.shields.io/badge/🚀_NASA-SPACE_EXPLORATION-0B3D91?style=for-the-badge" alt="NASA"/>
-</a>
-<a href="https://vishnusayanth.com/geo">
-  <img src="https://img.shields.io/badge/🌐_GEO-MAPS_&_PLACES-168AAD?style=for-the-badge" alt="Geo"/>
-</a>
-<a href="https://vishnusayanth.com/art">
-  <img src="https://img.shields.io/badge/🎨_ART-CREATIVE_CORNER-E76F51?style=for-the-badge" alt="Art"/>
-</a>
-<a href="https://vishnusayanth.com/imdb">
-  <img src="https://img.shields.io/badge/🎬_IMDB-MOVIES_&_MORE-F5C518?style=for-the-badge&logoColor=111111" alt="IMDb"/>
-</a>
-<a href="https://vishnusayanth.com/career">
-  <img src="https://img.shields.io/badge/🧭_CAREER-THE_PROFESSIONAL_SIDE-6A4C93?style=for-the-badge" alt="Career"/>
-</a>
-<a href="https://vishnusayanth.com/doc">
-  <img src="https://img.shields.io/badge/📚_DOCS-NOTES_&_DOCUMENTATION-2A9D8F?style=for-the-badge" alt="Documentation"/>
-</a>
-
-</div>
-
-These are different corners of my curiosity. Some are technical, some are creative, and some exist because the internet is a perfectly reasonable place to keep all your interests in one place.
-
-## `05` / Outside the terminal
-
-- 🎬 Movies, film trivia and stories that stay with you
-- 🪄 Mythology, fantasy and the Wizarding World
-- 🏀 Basketball
-- 🎮 Video games
-- 🚗 Cars, road trips and the occasional scenic detour
-- 🌌 Space and the wonderfully inconvenient size of the universe
-
-## `06` / A few things I believe
-
-> Build things that are useful.  
-> Keep the complicated parts understandable.  
-> Stay curious enough to change your mind.  
-> Be decent to people.  
-> And never trust a system just because it worked on your machine.
+**Backend & APIs** · **Product engineering** · **System design** · **AI experiments**
 
 ---
 
-<div align="center">
+### Toolbox
 
-### FIND ME AROUND THE INTERNET
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,js,ts,html,css,django,fastapi,nodejs,express,react,nextjs,tailwind&theme=dark" />
+</p>
 
-<a href="https://vishnusayanth.com"><b>vishnusayanth.com</b></a>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=mysql,postgres,redis,mongodb,docker,kubernetes,linux,git,github,aws&theme=dark" />
+</p>
+
+---
+
+### Side Quests
+
+<p align="center">
+  <a href="https://vishnusayanth.com/nasa"><img src="https://img.shields.io/badge/Space%20%26%20NASA-58A6FF?style=flat-square&logoColor=white&labelColor=0D1117" /></a>
+  &nbsp;
+  <a href="https://vishnusayanth.com/countries"><img src="https://img.shields.io/badge/Geography-A371F7?style=flat-square&logoColor=white&labelColor=0D1117" /></a>
+  &nbsp;
+  <a href="https://vishnusayanth.com/gallery"><img src="https://img.shields.io/badge/Creative%20Corner-F778BA?style=flat-square&logoColor=white&labelColor=0D1117" /></a>
+  &nbsp;
+  <a href="https://vishnusayanth.com/movies"><img src="https://img.shields.io/badge/Movies%20%26%20Stories-3FB950?style=flat-square&logoColor=white&labelColor=0D1117" /></a>
+  &nbsp;
+  <a href="https://vishnusayanth.com/#about"><img src="https://img.shields.io/badge/Career-E3B341?style=flat-square&logoColor=white&labelColor=0D1117" /></a>
+</p>
+
+---
+
+### Off the clock
+
+🎬 Movies &nbsp;·&nbsp; 🪄 Mythology &nbsp;·&nbsp; 🏀 Basketball &nbsp;·&nbsp; 🎮 Games &nbsp;·&nbsp; 🚗 Road trips &nbsp;·&nbsp; 🌌 Space
 
 <br/>
 
-<sub>Designed by curiosity. Debugged by reality. Still a work in progress.</sub>
+> Stay curious. Build useful things. Be good to people. Write the tests.
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00C9A7,55:243B55,100:141E30&height=100&section=footer" width="100%" alt="Footer wave"/>
+<p align="center">
+  <sub>Made with curiosity, coffee, and a suspicious number of open tabs.</sub>
+</p>
 
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:161B22,100:0D1117&height=90&section=footer" width="100%" />
 </div>
