@@ -2,121 +2,48 @@ name: Build and Deploy
 
 on:
   push:
-    branches: [ "develop", "main" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "develop", "main" ]
+    branches: [ "main" ]
   workflow_dispatch:
-    inputs:
-      environment:
-        description: "Target environment"
-        required: true
-        default: "stage"
-        type: choice
-        options:
-          - stage
-          - prod
 
 permissions:
   contents: read
 
 concurrency:
-  group: vishnu-ui-${{ github.workflow }}-${{ github.ref }}
+  group: vishnusayanth-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint and build
-        run: npm run lint && npm run build
-
-  deploy-stage:
-    needs: verify
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && inputs.environment == 'stage')
-
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-
-      - name: Configure Docker for Artifact Registry
-        run: gcloud auth configure-docker asia-south1-docker.pkg.dev --quiet
-
-      - name: Build Docker image
+      - name: Check JavaScript syntax
         run: |
-          IMAGE_URI=asia-south1-docker.pkg.dev/endurance-481703/containers/vishnusayanth:latest
-          docker build -t $IMAGE_URI .
-          echo "IMAGE_URI=$IMAGE_URI" >> $GITHUB_ENV
-
-      - name: Push Docker image
-        run: docker push $IMAGE_URI
-
-      - name: Deploy to Cloud Run
-        run: |
-          for attempt in 1 2 3; do
-            if gcloud run deploy vishnusayanth-stage \
-              --image $IMAGE_URI \
-              --region asia-south1 \
-              --platform managed \
-              --allow-unauthenticated \
-              --service-account god-955@endurance-481703.iam.gserviceaccount.com \
-              --set-env-vars "API_BASE_URL=https://mothership-stage-855850734924.asia-south1.run.app/hobby" \
-              --quiet; then
-              exit 0
-            fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "Deploy attempt $attempt failed; retrying in $((attempt * 10))s..."
-              sleep $((attempt * 10))
-            fi
+          for file in $(find assets/js -name '*.js'); do
+            node --check "$file"
           done
-          exit 1
 
   deploy-prod:
     needs: verify
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.environment == 'prod')
-
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-
     steps:
-      - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-
-      - name: Set up kubectl
-        uses: azure/setup-kubectl@v4
-
-      - name: Restart k3s deployment
+      - name: Trigger unified websites build in attic
+        env:
+          ATTIC_DISPATCH_TOKEN: ${{ secrets.ATTIC_DISPATCH_TOKEN }}
         run: |
-          mkdir -p "$HOME/.kube"
-          chmod 700 "$HOME/.kube"
-          gcloud secrets versions access latest \
-            --secret="k3s-kubeconfig" \
-            --project="endurance-481703" \
-            --out-file="$HOME/.kube/config"
-          chmod 600 "$HOME/.kube/config"
-          kubectl rollout restart deployment/vishnusayanth -n elvesonthecloud
-          kubectl rollout status deployment/vishnusayanth -n elvesonthecloud --timeout=180s
-
-      - name: Clean up kubeconfig
-        if: always()
-        run: rm -f "$HOME/.kube/config"
+          if [ -z "$ATTIC_DISPATCH_TOKEN" ]; then
+            echo "::error::ATTIC_DISPATCH_TOKEN secret is required to dispatch vishnusayanth/attic."
+            exit 1
+          fi
+          curl --fail-with-body -sS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${ATTIC_DISPATCH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/vishnusayanth/attic/dispatches \
+            -d '{"event_type":"websites-deploy","client_payload":{"source_repo":"vishnusayanth","sha":"${{ github.sha }}"}}'

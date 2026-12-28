@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-scroll-behavior="smooth" class="dark snow-mode">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vishnu Sayanth</title>
+    <meta
+      name="description"
+      content="Full Stack Developer specializing in scalable backend architectures, high-performance cloud infrastructure, and reactive UIs."
+    />
+    <link rel="icon" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+
+    <!-- Apply saved theme & snow mode before first paint to prevent flash -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
+          root.classList.remove("dark", "light");
+          root.classList.add(theme);
+          var snowOff = localStorage.getItem("snow") === "off";
+          root.classList.toggle("snow-mode", !snowOff);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Self-hosted Umami analytics (production hosts only) -->
+    <script>
+      (function () {
+        var host = window.location.hostname;
+        if (host && host !== "localhost" && host !== "127.0.0.1" && !host.endsWith(".local")) {
+          var s = document.createElement("script");
+          s.defer = true;
+          s.src = "https://umami.elvesonthecloud.com/script.js";
+          s.setAttribute("data-website-id", "fd7baf45-2f4a-4d54-8f71-2ca4b856008e");
+          document.head.appendChild(s);
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-accent selection:text-white">
+    <div id="app-root" class="min-h-screen bg-canvas" aria-busy="true"></div>
+    <script type="module" src="/assets/js/app.js"></script>
+  </body>
+</html>

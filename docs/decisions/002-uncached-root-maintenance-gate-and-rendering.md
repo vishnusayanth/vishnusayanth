@@ -1,6 +1,6 @@
 # 002: Uncached Root Maintenance Gate & Next.js 16 Rendering Split
 
-- **Status:** Active (`PT-40` resolved: `<MaintenanceGate>` `<Suspense>` boundary enables partial prerendering while keeping `/is_disabled` uncached)
+- **Status:** Superseded by 007 (client-side `/is_disabled` gate in static SPA)
 - **Context:** Operators need an immediate remote kill-switch (`disable_vishnusayanth_ui` in `mothership`) that takes effect without waiting for cache TTLs (`src/app/layout.js`, `src/app/page.js`, `next.config.mjs`).
 - **Decision:**
   - `RootLayout` (`src/app/layout.js`) renders the static `<html>`/`<body>` shell and wraps an async `<MaintenanceGate>` inside `<Suspense>` so `GET /is_disabled` runs uncached (`cache: "no-store"`, fail-open `false`) on every SSR render without requiring `export const instant = false`.

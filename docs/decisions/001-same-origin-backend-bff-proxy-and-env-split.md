@@ -1,6 +1,6 @@
 # 001: Same-Origin `/api/backend/[...path]` BFF Proxy & Env Split
 
-- **Status:** Active (`PT-40` resolved: BFF proxy scoped to `GET`/`POST`)
+- **Status:** Superseded by 007 (Nginx `/api/backend/` reverse proxy)
 - **Context:** Browser clients must avoid CORS issues and never see internal K3s ClusterIP hostnames, while SSR pods inside K3s and standalone Docker containers need distinct upstream base URLs (`src/lib/api.js`, `src/app/api/backend/[...path]/route.js`, `Dockerfile`).
 - **Decision:**
   - All browser calls to `vishnu-server` route through Next.js catch-all `src/app/api/backend/[...path]/route.js` (exposing only `GET` and `POST`, matching `vishnu-server`'s endpoints).
