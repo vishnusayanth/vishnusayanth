@@ -1,6 +1,6 @@
 # 003: Edge/Request Guard via Next.js 16 `src/proxy.js`
 
-- **Status:** Active
+- **Status:** Superseded by 007 (Next.js removed; Nginx `limit_except` guards `/api/*`)
 - **Context:** Internet vulnerability scanners and bots periodically send bogus `next-action` headers or `POST` requests to non-API App Router pages, generating noisy Next.js Server Action errors in logs (`src/proxy.js`).
 - **Decision:**
   - Use Next.js 16's `src/proxy.js` convention (replacing deprecated `middleware.js`), matching routes except static assets (`_next/static`, `_next/image`, `favicon.ico`, `icon.png`).
